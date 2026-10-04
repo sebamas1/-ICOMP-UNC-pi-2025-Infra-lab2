@@ -2,8 +2,8 @@
 replicaCount: 2
 
 image:
-  repository: public.ecr.aws/b4c0c6w7/tesis/tp1-frontend-prd
-  tag: latest
+  repository: public.ecr.aws/b4c0c6w7/tesis/tp1-frontend
+  tag: prd
   pullPolicy: Always
 
 containerPort: 3000
@@ -18,8 +18,10 @@ service:
 
 ingress:
   enabled: true
-  className: nginx
-  annotations: {}
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
   hosts:
     - host: app.example.com
       paths:
