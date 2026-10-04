@@ -8,10 +8,6 @@ Este documento define de forma explícita **qué debe entregar el alumno** para 
 
 ## Marco del Lab 2 según la propuesta del PI
 
-Según la Solicitud de Proyecto Integrador:
-
-> *"Laboratorio 2 – Introducción a Kubernetes y Helm. Se desplegará la aplicación en un clúster de Kubernetes. Primero usando manifiestos básicos y luego utilizando Helm, mostrando cómo simplificar y parametrizar los despliegues."*
-
 El alumno debe demostrar que es capaz de:
 
 1. Desplegar las **imágenes del Lab 1** (backend y frontend en ECR) en un clúster Kubernetes local (Minikube).
