@@ -13,6 +13,32 @@ env:
   # en la versión "canary" con --set env.FaultInjection__ErrorRate=0.3 (o similar).
   FaultInjection__ErrorRate: "0"
 
+# Secretos reales (ej. la API key de Split/Harness FME) que NO deben ir en texto plano en
+# este repo: crear el Secret de Kubernetes aparte (kubectl create secret generic ...) y
+# referenciarlo acá solo por nombre, nunca por valor.
+# Ejemplo:
+# envSecrets:
+#   FeatureFlags__Split__ApiKey:
+#     secretName: split-api-key
+#     secretKey: apiKey
+envSecrets: {}
+
+# ExternalSecret (External Secrets Operator, módulo "external-secrets" de lab4) que
+# sincroniza los Secrets de k8s referenciados arriba en envSecrets, leyendo de SSM
+# Parameter Store. Mismas keys que envSecrets.*.secretName.
+# Ejemplo:
+# externalSecrets:
+#   enabled: true
+#   clusterSecretStoreName: aws-parameterstore
+#   secrets:
+#     split-api-key:
+#       key: apiKey
+#       remoteRef: /tp4/dev/split-api-key
+externalSecrets:
+  enabled: false
+  clusterSecretStoreName: aws-parameterstore
+  secrets: {}
+
 # Requiere el Prometheus Operator (kube-prometheus-stack, módulo "monitoring" de lab4)
 # instalado en el clúster — si no existe el CRD ServiceMonitor, poner enabled: false.
 metrics:

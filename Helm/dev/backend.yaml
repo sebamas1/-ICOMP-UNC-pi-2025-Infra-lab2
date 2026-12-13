@@ -7,6 +7,21 @@ image:
 
 containerPort: 8080
 
+# El valor real vive en el Secret de k8s "split-api-key", sincronizado por External Secrets
+# Operator (ver docs/split-feature-flags.md) desde SSM Parameter Store -- nunca a mano.
+envSecrets:
+  FeatureFlags__Split__ApiKey:
+    secretName: split-api-key
+    secretKey: apiKey
+
+externalSecrets:
+  enabled: true
+  clusterSecretStoreName: aws-parameterstore
+  secrets:
+    split-api-key:
+      key: apiKey
+      remoteRef: /tp4/dev/split-api-key
+
 resources:
   requests:
     cpu: 200m
